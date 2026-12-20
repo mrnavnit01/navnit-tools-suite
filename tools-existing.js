@@ -70,22 +70,9 @@ window.TOOL_RENDERERS['bg-remover'] = {
       scanStage.classList.add('active');
 
       try {
-        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-        let res;
-        if (isLocal) {
-          const fd = new FormData();
-          fd.append('image', file);
-          res = await fetch('/api/remove-bg', { method: 'POST', body: fd });
-        } else {
-          const fd2 = new FormData();
-          fd2.append('image_file', file);
-          fd2.append('size', 'auto');
-          res = await fetch('https://api.remove.bg/v1.0/removebg', {
-            method: 'POST',
-            headers: { 'X-Api-Key': 'Xpsvho6AEB7YzhWbj4VJQrbF' },
-            body: fd2
-          });
-        }
+        const fd = new FormData();
+        fd.append('image', file);
+        const res = await fetch('/api/remove-bg', { method: 'POST', body: fd });
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
           throw new Error(errData.error || `Server returned ${res.status}`);
