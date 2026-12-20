@@ -396,18 +396,9 @@ document.addEventListener('DOMContentLoaded', () => {
           let replyText = '';
           if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
             const data = await res.json();
-            replyText = data.reply || '';
+            replyText = data.reply || data.error || 'Ask me anything about Navnit Tools Suite!';
           } else {
-            const gRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent('AQ.Ab8RN6KPpeFpQBbcNBRlUVdUf8WN8J4KcCmGn4eI_phqqoV8_Q'), {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                system_instruction: { parts: [{ text: 'You are Navnit AI, the smart assistant for Navnit Tools Suite (https://navnit-tools-suite.onrender.com/), created by Navnit Maurya (BCA Scholar & Full-Stack Developer). Answer any question naturally, helpfully, and concisely (1-3 sentences, plain text). Tools: Background Remover, Image Compressor, JPG/PNG to PDF, PDF Merger, PDF Splitter, QR Code Generator, Password Generator, JSON Formatter. Other sites: Portfolio https://navnit-tech.onrender.com/ and BCA Hub https://navnit-bca-hub.onrender.com/. Contact: navnitmaurya60@gmail.com, Instagram https://www.instagram.com/mr.navnit.01/, LinkedIn https://www.linkedin.com/in/mrnavnit01/.' }] },
-                contents: [{ role: 'user', parts: [{ text: q }] }]
-              })
-            });
-            const gData = await gRes.json();
-            replyText = gData?.candidates?.[0]?.content?.parts?.[0]?.text || gData?.error?.message || 'Unable to get AI response.';
+            replyText = 'Navnit AI backend (/api/ai-chat) is not running on this static host. Deploy as a Node Web Service (node server.js) with GEMINI_API_KEY set.';
           }
           typing.innerHTML = replyText
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
