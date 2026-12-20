@@ -444,7 +444,7 @@ textarea.form-control { font-family: var(--font-mono); font-size: 13px; min-heig
 .ai-fab:hover { transform: translateY(-2px); background: rgba(251, 191, 36, 0.16); }
 .ai-panel {
   position: fixed; right: 22px; bottom: 78px; z-index: 950;
-  width: 340px; max-width: calc(100vw - 32px);
+  width: 400px; max-width: calc(100vw - 24px);
   background: rgba(14, 12, 8, 0.95); backdrop-filter: blur(22px);
   border: 1px solid rgba(251, 191, 36, 0.35); border-radius: var(--radius-lg);
   display: none; flex-direction: column; overflow: hidden;
@@ -452,7 +452,7 @@ textarea.form-control { font-family: var(--font-mono); font-size: 13px; min-heig
 }
 .ai-panel.open { display: flex; }
 .ai-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(251, 191, 36, 0.18); color: #fbbf24; }
-.ai-msgs { padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; }
+.ai-msgs { padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
 .ai-msg { padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; max-width: 88%; }
 .ai-msg.bot { background: var(--surface-elevated); border: 1px solid var(--border); color: #f1f5f9; align-self: flex-start; }
 .ai-msg.bot a { color: #fbbf24; text-decoration: underline; }

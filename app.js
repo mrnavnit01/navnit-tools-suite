@@ -410,8 +410,11 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           typing.innerHTML = replyText
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
-            .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1">$1</a>');
+            .replace(/https?:\/\/[^\s)]+/g, (u) => {
+              const label = u.includes('instagram') ? 'Instagram' : u.includes('linkedin') ? 'LinkedIn' : u.includes('bca') ? 'BCA Hub' : u.includes('navnit-tech') ? 'Portfolio' : 'Open Link';
+              return `<a href="${u}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;text-decoration:none;font-size:12px">${label} ↗</a>`;
+            })
+            .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);color:#fbbf24;text-decoration:none;font-size:12px">Email ↗</a>');
         } catch {
           typing.textContent = 'Ask me about any of our 8 tools, Portfolio, or BCA Hub!';
         }
