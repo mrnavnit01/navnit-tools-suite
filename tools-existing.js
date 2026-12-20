@@ -70,11 +70,13 @@ window.TOOL_RENDERERS['bg-remover'] = {
       scanStage.classList.add('active');
 
       try {
-        const fd = new FormData();
-        fd.append('image', file);
-        let res = await fetch('/api/remove-bg', { method: 'POST', body: fd });
-        const ctCheck = res.headers.get('content-type') || '';
-        if (!res.ok || ctCheck.includes('text/html')) {
+        const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        let res;
+        if (isLocal) {
+          const fd = new FormData();
+          fd.append('image', file);
+          res = await fetch('/api/remove-bg', { method: 'POST', body: fd });
+        } else {
           const fd2 = new FormData();
           fd2.append('image_file', file);
           fd2.append('size', 'auto');
