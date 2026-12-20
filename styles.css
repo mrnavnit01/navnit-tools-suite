@@ -70,20 +70,20 @@ body {
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
 .brand {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 11px;
   text-decoration: none; color: var(--text);
-  font-family: var(--font-display); font-weight: 700; font-size: 16px;
+  font-family: var(--font-display); font-weight: 700; font-size: 18px;
 }
-.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links { display: flex; align-items: center; gap: 6px; }
 .nav-links a {
-  color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500;
-  padding: 6px 12px; border-radius: 999px; transition: all 0.2s var(--ease);
+  color: var(--text-secondary); text-decoration: none; font-size: 15px; font-weight: 500;
+  padding: 8px 14px; border-radius: 999px; transition: all 0.2s var(--ease);
 }
 .nav-links a:hover { color: var(--text); background: rgba(56, 189, 248, 0.12); color: #38bdf8; }
 .nav-cta {
-  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px;
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 20px;
   border-radius: 999px; background: var(--text); color: var(--bg);
-  font-size: 13px; font-weight: 600; text-decoration: none;
+  font-size: 14px; font-weight: 600; text-decoration: none;
 }
 .nav-cta:hover { opacity: 0.88; }
 .mobile-menu-btn {
@@ -100,9 +100,8 @@ body {
 /* ─── 3D CINEMATIC HERO ─── */
 .hero {
   position: relative;
-  min-height: 84vh;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  padding: 100px 0 80px;
+  padding: 56px 0 56px;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
   background: #000;
@@ -146,7 +145,7 @@ body {
 .hero-cta-sec:hover { border-color: var(--border-hover); }
 
 /* ─── SECTIONS ─── */
-.section { padding: 76px 0; border-bottom: 1px solid var(--border); }
+.section { padding: 52px 0; border-bottom: 1px solid var(--border); }
 .section-center { text-align: center; margin-bottom: 40px; }
 .section-title { font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
 .section-desc { color: var(--text-secondary); font-size: 15px; max-width: 540px; margin: 0 auto; }
