@@ -393,20 +393,27 @@ document.addEventListener('DOMContentLoaded', () => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ message: q })
           });
+          let replyText = '';
           if (!res.ok || !(res.headers.get('content-type') || '').includes('application/json')) {
-            throw new Error('Static fallback');
+            const ql = q.toLowerCase();
+            replyText = 'Welcome to Navnit Tools Suite! Ask me about our 8 tools, Portfolio (https://navnit-tech.onrender.com/), or BCA Hub (https://navnit-bca-hub.onrender.com/).';
+            if (/^(hi|hello|hey|hell|namaste)\b/.test(ql)) replyText = 'Hello! I am Navnit AI. How can I help you with Navnit Tools Suite today?';
+            else if (ql.includes('bg') || ql.includes('background')) replyText = 'Background Remover removes image backgrounds cleanly and exports transparent PNGs.';
+            else if (ql.includes('pdf')) replyText = 'We offer JPG/PNG to PDF, PDF Merger, and PDF Splitter—all running locally in your browser.';
+            else if (ql.includes('insta')) replyText = 'Instagram: https://www.instagram.com/mr.navnit.01/';
+            else if (ql.includes('linkedin')) replyText = 'LinkedIn: https://www.linkedin.com/in/mrnavnit01/';
+            else if (ql.includes('email') || ql.includes('mail')) replyText = 'Email: navnitmaurya60@gmail.com';
+            else if (ql.includes('portfolio') || ql.includes('navnit')) replyText = 'Portfolio: https://navnit-tech.onrender.com/ | BCA Hub: https://navnit-bca-hub.onrender.com/';
+          } else {
+            const data = await res.json();
+            replyText = data.reply || 'Ask me about any of our 8 tools!';
           }
-          const data = await res.json();
-          typing.textContent = data.reply || 'Ask me about any of our 8 tools!';
+          typing.innerHTML = replyText
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+            .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1">$1</a>');
         } catch {
-          const ql = q.toLowerCase();
-          let reply = 'Welcome to Navnit Tools Suite! Ask me about our 8 tools (Background Remover, Image Compressor, JPG to PDF, PDF Merger, PDF Splitter, QR Generator, Password Generator, JSON Formatter), Portfolio, or BCA Hub.';
-          if (/^(hi|hello|hey|hell|namaste)\b/.test(ql)) reply = 'Hello! I am Navnit AI. How can I help you with Navnit Tools Suite today?';
-          else if (ql.includes('bg') || ql.includes('background')) reply = 'Background Remover uses ClearBackdrop AI to remove backgrounds and export transparent PNGs.';
-          else if (ql.includes('pdf')) reply = 'We offer JPG/PNG to PDF, PDF Merger, and PDF Splitter—all running locally in your browser.';
-          else if (ql.includes('insta')) reply = 'Navnit Maurya’s Instagram is @mr.navnit.01 (https://www.instagram.com/mr.navnit.01/).';
-          else if (ql.includes('portfolio') || ql.includes('navnit')) reply = 'Visit Navnit’s Portfolio at https://navnit-tech.onrender.com/ and BCA Hub at https://navnit-bca-hub.onrender.com/.';
-          typing.textContent = reply;
+          typing.textContent = 'Ask me about any of our 8 tools, Portfolio, or BCA Hub!';
         }
         aiMsgs.scrollTop = aiMsgs.scrollHeight;
       });
