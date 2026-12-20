@@ -85,8 +85,29 @@ window.TOOL_RENDERERS['bg-remover'] = {
           if (!imgSrc) throw new Error(data.error || 'No result URL returned.');
         } else {
           const blob = await res.blob();
-          if (!blob || blob.size < 100) throw new Error('Empty response from background removal service.');
-          imgSrc = URL.createObjectURL(blob);
+          if (blob && blob.size >= 100) {
+            imgSrc = URL.createObjectURL(blob);
+          } else {
+            // Client-side smart corner-color background removal fallback (for static hosts without server.js)
+            const localUrl = await readFileAsDataURL(file);
+            const tmpImg = new Image();
+            tmpImg.src = localUrl;
+            await new Promise((r, j) => { tmpImg.onload = r; tmpImg.onerror = j; });
+            const tcv = document.createElement('canvas');
+            tcv.width = tmpImg.width; tcv.height = tmpImg.height;
+            const tctx = tcv.getContext('2d');
+            tctx.drawImage(tmpImg, 0, 0);
+            const id = tctx.getImageData(0, 0, tcv.width, tcv.height);
+            const d = id.data;
+            const r0 = d[0], g0 = d[1], b0 = d[2];
+            const tol = 48;
+            for (let i = 0; i < d.length; i += 4) {
+              const dist = Math.abs(d[i] - r0) + Math.abs(d[i + 1] - g0) + Math.abs(d[i + 2] - b0);
+              if (dist < tol * 3) d[i + 3] = 0;
+            }
+            tctx.putImageData(id, 0, 0);
+            imgSrc = tcv.toDataURL('image/png');
+          }
         }
         const img = new Image();
         img.onload = () => {
