@@ -94,9 +94,11 @@ window.TOOL_RENDERERS['bg-remover'] = {
           const data = await res.json();
           imgSrc = data.result_url || data.image_url || data.url || '';
           if (!imgSrc) throw new Error(data.error || 'No result URL returned.');
-        } else {
+        } else if (ct.startsWith('image/')) {
           const blob = await res.blob();
           imgSrc = URL.createObjectURL(blob);
+        } else {
+          throw new Error(`Unexpected response (${ct || 'unknown'}).`);
         }
         const img = new Image();
         img.onload = () => {
