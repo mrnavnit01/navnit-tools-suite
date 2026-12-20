@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://navnit-tools-suite.onrender.com/sitemap.xml
