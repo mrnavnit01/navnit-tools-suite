@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
               })
             });
             const gData = await gRes.json();
-            replyText = gData?.candidates?.[0]?.content?.parts?.[0]?.text || 'Ask me anything about Navnit Tools Suite!';
+            replyText = gData?.candidates?.[0]?.content?.parts?.[0]?.text || gData?.error?.message || 'Unable to get AI response.';
           }
           typing.innerHTML = replyText
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
