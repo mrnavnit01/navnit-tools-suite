@@ -59,7 +59,7 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 3px; }
 
-.container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.container { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 32px; }
 
 /* ─── NAVBAR ─── */
 .site-header {
