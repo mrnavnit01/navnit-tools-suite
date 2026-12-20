@@ -72,10 +72,17 @@ window.TOOL_RENDERERS['bg-remover'] = {
       try {
         const fd = new FormData();
         fd.append('image', file);
-        const res = await fetch('/api/remove-bg', {
-          method: 'POST',
-          body: fd
-        });
+        let res = await fetch('/api/remove-bg', { method: 'POST', body: fd });
+        const ctCheck = res.headers.get('content-type') || '';
+        if (!res.ok || ctCheck.includes('text/html')) {
+          const fd2 = new FormData();
+          fd2.append('image', file);
+          res = await fetch('https://clearbackdrop.com/api/v1/remove-background', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer cbk_tVfOUrjKXycnWamXyva-zwBGHMKuigefspLb8uLR' },
+            body: fd2
+          });
+        }
         if (!res.ok) {
           const errData = await res.json().catch(() => ({}));
           throw new Error(errData.error || `Server returned ${res.status}`);
@@ -91,7 +98,7 @@ window.TOOL_RENDERERS['bg-remover'] = {
           imgSrc = URL.createObjectURL(blob);
         }
         const img = new Image();
-        img.crossOrigin = 'anonymous';
+        if (!imgSrc.startsWith('blob:')) img.crossOrigin = 'anonymous';
         img.onload = () => {
           cv.width = img.width;
           cv.height = img.height;
